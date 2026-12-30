@@ -1,8 +1,24 @@
 # Cart-Pole
 
+![The pole swinging up from hanging and spinning over the top](images/spin.gif)
+
 Arduino code for a cart-pole: a motorized cart on a rail with a free-swinging pole on top. The goal is to swing the pole up from hanging and hold it upright by moving the cart underneath it.
 
 Built on the cart-pole rig from MECH 302 at Queen's University, where I worked in a team of four.
+
+## The rig running
+
+These clips are my team's entries in two course challenges, recorded during the instructor's test runs. The challenge code was a team effort and isn't in this repo.
+
+**Spin:** starting from hanging still, the cart pumps the pole until it goes over the top. It got there in about 3.3 seconds.
+
+![Pole angle and cart position during the spin run](images/spin_graph.png)
+
+**Crane:** move the cart to a target and stop without leaving the load swinging. On this 146 mm move, the cart stopped in 1.35 seconds with less than half a degree of swing left.
+
+![The cart moving 146 mm and stopping with almost no swing](images/crane.gif)
+
+![Pole angle and cart position for all three crane runs](images/crane_graph.png)
 
 ## Hardware
 
