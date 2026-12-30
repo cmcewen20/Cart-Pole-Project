@@ -2,6 +2,8 @@
 
 ![The pole swinging up from hanging and spinning over the top](images/spin.gif)
 
+*The Spin Challenge: get as many spins as possible in 4 seconds, just by moving the cart.*
+
 Arduino code for a cart-pole: a motorized cart on a rail with a free-swinging pole attached. The goal was to understand how the pole swings, then control that swing by moving the cart.
 
 This was a term project for MECH 302 at Queen's University, done in a team of four. It had three stages, then a set of challenges:
@@ -9,21 +11,29 @@ This was a term project for MECH 302 at Queen's University, done in a team of fo
 1. **Move and measure:** move the cart set distances and record how far the pole swings.
 2. **Model and control:** work out the pole's natural frequency and damping, then use feedback to stop the swing, keep it going, or speed it up.
 3. **Damping study:** change the pole's weight and test how that affects the way the swing dies out.
-4. **Challenges:** spin the pole over the top as many times as possible in 4 seconds, and move the cart like a crane without leaving the load swinging.
+4. **Challenges:** the Spin Challenge and the Crane Challenge, both shown below.
 
-## The rig running
+## Spin Challenge
 
-These clips are my team's entries in two course challenges, recorded during the instructor's test runs. The challenge code was a team effort and isn't in this repo.
+**Goal:** get as many spins as possible in 4 seconds. Each time the pole goes over the top counts as one.
 
-**Spin:** get the pole over the top as many times as possible in 4 seconds, starting from hanging still. The cart pumps it higher with each swing. It first went over at about 3.3 seconds and made 2 passes before time ran out.
+The pole starts hanging still, and nothing pushes it directly. Only the cart moves. It rocks back and forth in time with the pole, so each swing goes higher until the pole goes right over the top and keeps spinning.
 
-![Pole angle and cart position during the spin run](images/spin_graph.png)
+**Result:** 2 spins in 4 seconds, with the first at about 3.3 seconds.
 
-**Crane:** move the cart to a target and stop without leaving the load swinging. On this 146 mm move, the cart stopped in 1.35 seconds with less than half a degree of swing left.
+![Pole angle and cart position during the spin run. Each dashed red line is one pass over the top](images/spin_graph.png)
+
+## Crane Challenge
+
+**Goal:** move the cart to a target quickly and stop without leaving the pole swinging, like a crane carrying a load.
+
+**Result:** on this 146 mm move, the cart stopped in 1.35 seconds with less than half a degree of swing left.
 
 ![The cart moving 146 mm and stopping with almost no swing](images/crane.gif)
 
 ![Pole angle and cart position for all three crane runs](images/crane_graph.png)
+
+*Both clips are my team's entries, recorded during the instructor's test runs. The challenge code was a team effort and isn't in this repo.*
 
 ## Hardware
 
