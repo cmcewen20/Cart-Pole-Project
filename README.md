@@ -2,15 +2,20 @@
 
 ![The pole swinging up from hanging and spinning over the top](images/spin.gif)
 
-Arduino code for a cart-pole: a motorized cart on a rail with a free-swinging pole on top. The goal is to swing the pole up from hanging and hold it upright by moving the cart underneath it.
+Arduino code for a cart-pole: a motorized cart on a rail with a free-swinging pole attached. The goal was to understand how the pole swings, then control that swing by moving the cart.
 
-Built on the cart-pole rig from MECH 302 at Queen's University, where I worked in a team of four.
+This was a term project for MECH 302 at Queen's University, done in a team of four. It had three stages, then a set of challenges:
+
+1. **Move and measure:** move the cart set distances and record how far the pole swings.
+2. **Model and control:** work out the pole's natural frequency and damping, then use feedback to stop the swing, keep it going, or speed it up.
+3. **Damping study:** change the pole's weight and test how that affects the way the swing dies out.
+4. **Challenges:** spin the pole over the top as many times as possible in 4 seconds, and move the cart like a crane without leaving the load swinging.
 
 ## The rig running
 
 These clips are my team's entries in two course challenges, recorded during the instructor's test runs. The challenge code was a team effort and isn't in this repo.
 
-**Spin:** starting from hanging still, the cart pumps the pole until it goes over the top. It got there in about 3.3 seconds.
+**Spin:** get the pole over the top as many times as possible in 4 seconds, starting from hanging still. The cart pumps it higher with each swing. It first went over at about 3.3 seconds and made 2 passes before time ran out.
 
 ![Pole angle and cart position during the spin run](images/spin_graph.png)
 
@@ -37,28 +42,28 @@ These clips are my team's entries in two course challenges, recorded during the 
 ## How it works
 
 1. **Read the pole.** Interrupts count every encoder edge, so the code always knows the pole angle.
-2. **Swing up.** The controller compares the pole's energy to the energy it needs to reach the top, then moves the cart to add more.
-3. **Catch.** When the pole is close to upright and moving at the right speed, it switches to balancing.
-4. **Balance.** The cart's acceleration is set from the pole angle, pole speed, cart position and cart speed, 200 times per second.
+2. **Move the cart.** Each move speeds up, cruises and slows down the same way, so runs can be compared.
+3. **Record.** Time, cart position and pole angle are saved 100 or 200 times per second, then printed as CSV once the cart has stopped.
+4. **Control.** For feedback runs, the cart's acceleration is set from the pole's angle and speed, 100 times per second.
 
-It stops on its own if the cart gets too close to the end of the rail. Sending any key also stops it.
+Sending any key stops the cart, and feedback runs stop on their own near the end of the rail.
 
 ## What's in here
 
 | Folder | What it does |
 |---|---|
-| `swing_up_and_balance` | Main program: swing-up, catch and balance |
-| `feedback_control` | Automated test sweeps, a damping study (21 runs for each pendulum weight), and feedback control that changes how the hanging pole swings |
+| `feedback_control` | Main program: automated test sweeps, the damping study and feedback control |
 | `swing_measurement` | Moves the cart a set distance and measures the swing, plus the pole's natural period |
-| `balance_only` | Earlier version: lift the pole by hand and it takes over |
 | `motor_limit_finder` | Finds the fastest speed and acceleration before the motor skips steps |
 | `hardware_test` | Checks the motor and encoder wiring |
+| `swing_up_and_balance` | Side experiment, not part of the course: code to swing the pole up and try to hold it upright |
+| `balance_only` | Earlier version of that experiment, where you lift the pole by hand |
 
 ## Running it
 
 1. Install the Arduino IDE and the **AccelStepper** library.
-2. Open `swing_up_and_balance.ino`, then pick your board and upload.
+2. Open `feedback_control.ino`, then pick your board and upload.
 3. Open the Serial Monitor at 115200 baud.
-4. Let the pole hang still and send `e` to zero the encoder.
-5. Send `w` to swing up, or `B` to balance after lifting the pole by hand.
-6. Send `?` to see the current settings. Gains can be changed live, without re-uploading.
+4. Let the pole hang still and send `e` to zero the encoder. With the cart at its start position, send `z` to set home.
+5. Send `f60` to move the cart 60 mm and measure the swing.
+6. Send `?` to see the current settings. Speed, acceleration and gains can be changed live, without re-uploading.
